@@ -529,11 +529,11 @@ metaitem.gravistar.tooltip=Ultimate Nether Star
 metaitem.neutron_reflector.name=Neutron Reflector
 
 metaitem.item_filter.name=Item Filter
-metaitem.item_filter.tooltip=Filters item extract and insert (as Cover)/nCan be used as a Conveyor upgrade
+metaitem.item_filter.tooltip=Filters item extract and insert (as Cover)\nCan be used as a Conveyor upgrade
 metaitem.ore_dictionary_filter.name=Ore Dictionary Filter
-metaitem.ore_dictionary_filter.tooltip=Filters item extract and insert with ore dictionary (as Cover)/nCan be used as a Conveyor upgrade
+metaitem.ore_dictionary_filter.tooltip=Filters item extract and insert with ore dictionary (as Cover)\nCan be used as a Conveyor upgrade
 metaitem.fluid_filter.name=Fluid Filter
-metaitem.fluid_filter.tooltip=Filters fluid fill and drain (as Cover)/nCan be used as a Pump upgrade
+metaitem.fluid_filter.tooltip=Filters fluid fill and drain (as Cover)\nCan be used as a Pump upgrade
 metaitem.smart_item_filter.name=Smart Item Filter
 metaitem.smart_item_filter.tooltip=Filters items basing on specific machine's recipes
 
@@ -643,9 +643,9 @@ metaitem.msfmixture.tooltip=Raw Material
 metaitem.rubber_drop.name=Rubber
 metaitem.plant_ball.name=Plant Ball
 metaitem.tool_parts_box.name=Tool Parts Box
-metaitem.tool_parts_box.tooltip=Contains some tool parts/nRight click to open
+metaitem.tool_parts_box.tooltip=Contains some tool parts\nRight click to open
 metaitem.foam_sprayer.name=Foam Sprayer
-metaitem.foam_sprayer.tooltip=Sprays Construction Foam/nUse on a frame to foam connected frames/nUse iron metal to create reinforced stone/nFoam can be colored
+metaitem.foam_sprayer.tooltip=Sprays Construction Foam\nUse on a frame to foam connected frames\nUse iron metal to create reinforced stone\nFoam can be colored
 metaitem.energium_dust.name=Energium Dust
 metaitem.compressed.fireclay.name=Compressed Fireclay
 metaitem.compressed.clay.name=Compressed Clay
@@ -754,10 +754,10 @@ cover.smart_item_filter.title=Smart Item Filter
 cover.smart_item_filter.filtering_mode.electrolyzer=Electrolyzer
 cover.smart_item_filter.filtering_mode.centrifuge=Centrifuge
 cover.smart_item_filter.filtering_mode.sifter=Sifter
-cover.smart_item_filter.filtering_mode.description=Select Machine this Smart Filter will use for filtering./nIt will automatically pick right portions of items for robotic arm.
+cover.smart_item_filter.filtering_mode.description=Select Machine this Smart Filter will use for filtering.\nIt will automatically pick right portions of items for robotic arm.
 cover.smart_item_filter.matching_mode.default=Default
 cover.smart_item_filter.matching_mode.ignore_fluid=Ignore Fluids
-cover.smart_item_filter.matching_mode.description=§eDefault§r - Will match recipes on both items/fluids criteria assuming you aren't providing any fluid. /n§eIgnore Fluids§r - Will match recipes only on items criteria.
+cover.smart_item_filter.matching_mode.description=§eDefault§r - Will match recipes on both items/fluids criteria assuming you aren't providing any fluid. \n§eIgnore Fluids§r - Will match recipes only on items criteria.
 
 cover.conveyor.title=Conveyor Cover Settings (%s)
 cover.conveyor.transfer_rate=%s items/sec
@@ -766,7 +766,7 @@ cover.conveyor.mode.import=Mode: Import
 cover.universal.manual_import_export.mode.disabled=Manual I/O: Disabled
 cover.universal.manual_import_export.mode.filtered=Manual I/O: Filtered
 cover.universal.manual_import_export.mode.unfiltered=Manual I/O: Unfiltered
-cover.universal.manual_import_export.mode.description=§eDisabled§r - Items/fluids will only move as specified by the cover and its filter. /n§eAllow Filtered§r - Items/fluids can be extracted and inserted independently of the cover mode, as long as its filter matches (if any). /n§eAllow Unfiltered§r - Items/fluids can be moved independently of the cover mode. Filter applies to the items inserted or extracted by this cover
+cover.universal.manual_import_export.mode.description=§eDisabled§r - Items/fluids will only move as specified by the cover and its filter. \n§eAllow Filtered§r - Items/fluids can be extracted and inserted independently of the cover mode, as long as its filter matches (if any). \n§eAllow Unfiltered§r - Items/fluids can be moved independently of the cover mode. Filter applies to the items inserted or extracted by this cover
 cover.conveyor.item_filter.title=Item Filter
 cover.conveyor.ore_dictionary.title=Ore Dictionary Name
 cover.conveyor.ore_dictionary.title2=(use * for wildcard)
@@ -774,7 +774,7 @@ cover.robotic_arm.title=Robotic Arm Settings (%s)
 cover.robotic_arm.transfer_mode.transfer_any=Transfer Any
 cover.robotic_arm.transfer_mode.transfer_exact=Supply Exact
 cover.robotic_arm.transfer_mode.keep_exact=Keep Exact
-cover.robotic_arm.transfer_mode.description=§eTransfer Any§r - in this mode, cover will transfer as many items matching its filter as possible./n§eSupply Exact§r - in this mode, cover will supply items in portions specified in item filter slots (or variable under this button for ore dictionary filter). If amount of items is less than portion size, items won't be moved./n§eKeep Exact§r - in this mode, cover will keep specified amount of items in the destination inventory, supplying additional amount of items if required./n§7Tip: left/right click on filter slots to change item amount,  use shift clicking to change amount faster.
+cover.robotic_arm.transfer_mode.description=§eTransfer Any§r - in this mode, cover will transfer as many items matching its filter as possible.\n§eSupply Exact§r - in this mode, cover will supply items in portions specified in item filter slots (or variable under this button for ore dictionary filter). If amount of items is less than portion size, items won't be moved.\n§eKeep Exact§r - in this mode, cover will keep specified amount of items in the destination inventory, supplying additional amount of items if required.\n§7Tip: left/right click on filter slots to change item amount,  use shift clicking to change amount faster.
 
 cover.pump.title=Pump Cover Settings (%s)
 cover.pump.transfer_rate=%s
@@ -784,14 +784,14 @@ cover.pump.fluid_filter.title=Fluid Filter
 cover.bucket.mode.bucket=B/s
 cover.bucket.mode.milli_bucket=mB/s
 cover.fluid_regulator.title=Fluid Regulator Settings (%s)
-cover.fluid_regulator.transfer_mode.description=§eTransfer Any§r - in this mode, cover will transfer as many fluids matching its filter as possible./n§eSupply Exact§r - in this mode, cover will supply fluids in portions specified in the window underneath this button. If amount of fluids is less than portion size, fluids won't be moved./n§eKeep Exact§r - in this mode, cover will keep specified amount of fluids in the destination inventory, supplying additional amount of fluids if required./n§7Tip: shift click will multiply increase/decrease amounts by 10 and ctrl click will multiply by 100.
+cover.fluid_regulator.transfer_mode.description=§eTransfer Any§r - in this mode, cover will transfer as many fluids matching its filter as possible.\n§eSupply Exact§r - in this mode, cover will supply fluids in portions specified in the window underneath this button. If amount of fluids is less than portion size, fluids won't be moved.\n§eKeep Exact§r - in this mode, cover will keep specified amount of fluids in the destination inventory, supplying additional amount of fluids if required.\n§7Tip: shift click will multiply increase/decrease amounts by 10 and ctrl click will multiply by 100.
 cover.fluid_regulator.supply_exact=Supply Exact: %s
 cover.fluid_regulator.keep_exact=Keep Exact: %s
 
 cover.machine_controller.name=Machine Controller Settings
 cover.machine_controller.normal=Normal
 cover.machine_controller.inverted=Inverted
-cover.machine_controller.inverted.description=§eNormal§r - in this mode, the cover will require a signal weaker than the set redstone level to run/n§eInverted§r - in this mode, the cover will require a signal stronger than the set redstone level to run
+cover.machine_controller.inverted.description=§eNormal§r - in this mode, the cover will require a signal weaker than the set redstone level to run\n§eInverted§r - in this mode, the cover will require a signal stronger than the set redstone level to run
 cover.machine_controller.redstone=Min Redstone Strength: %,d
 cover.machine_controller.mode.machine=Control Machine
 cover.machine_controller.mode.cover_up=Control Cover (Top)
@@ -1675,7 +1675,7 @@ behaviour.hoe=Can till dirt
 behaviour.soft_hammer=Use on machine to allow/disallow it to work
 behaviour.lighter.tooltip=Can light things on fire
 behaviour.lighter.uses=Remaining uses: %,d
-behavior.plunger.description=Use to clear 1000 mb out of a machine's output tank./nUse while sneaking to clear 1000 mb out of a machine's input tank./nInput tank clearing works only on GTCE machines!
+behavior.plunger.description=Use to clear 1000 mb out of a machine's output tank.\nUse while sneaking to clear 1000 mb out of a machine's input tank.\nInput tank clearing works only on GTCE machines!
 behavior.toggle_energy_consumer.tooltip=Use to toggle mode
 
 enchantment.damage.endermen=Disjunction
@@ -1698,7 +1698,7 @@ gregtech.block.surface_rock.material=Rock Material: %s
 gregtech.block.surface_rock.underground_materials=Underground Materials: %s
 
 metaitem.scanner.name=Scanner
-metaitem.scanner.tooltip=Hold right mouse button on surface rocks/nto discover underground materials
+metaitem.scanner.tooltip=Hold right mouse button on surface rocks\nto discover underground materials
 behavior.scanner.analyzing=Analyzing...
 behavior.scanner.analyzing_failed=Analyzing failed!
 behavior.scanner.analyzing_complete=Analyzing complete!
@@ -1954,9 +1954,9 @@ gregtech.machine.gas_turbine.hv.name=Turbo Gas Turbine
 gregtech.machine.gas_turbine.ev.name=Turbo Gas Turbine II
 
 gregtech.machine.magic_energy_absorber.name=Magic Energy Absorber
-gregtech.machine.magic_energy_absorber.tooltip=Max Voltage OUT: §a2048 §7(§8EV§7)/nCollects energy from end crystals on naturally generated obsidian pillars in the End within 64 blocks./nEach ender crystal adds 32 EU/t to output/nPlace Dragon Egg on top to amplify output/n/nWhen amplified:/nEach ender crystal adds 128 EU/t
+gregtech.machine.magic_energy_absorber.tooltip=Max Voltage OUT: §a2048 §7(§8EV§7)\nCollects energy from end crystals on naturally generated obsidian pillars in the End within 64 blocks.\nEach ender crystal adds 32 EU/t to output\nPlace Dragon Egg on top to amplify output\n\nWhen amplified:\nEach ender crystal adds 128 EU/t
 gregtech.machine.magic_energy_converter.name=Magic Energy Converter
-gregtech.machine.magic_energy_converter.tooltip=Voltage OUT: §a128 §7(§aMV§7)/nCollects essentia from containers within 16 blocks/nConsumes 20 Potentia per second
+gregtech.machine.magic_energy_converter.tooltip=Voltage OUT: §a128 §7(§aMV§7)\nCollects essentia from containers within 16 blocks\nConsumes 20 Potentia per second
 
 # Machines
 gregtech.machine.block_breaker.lv.name=Basic Block Breaker
@@ -2357,7 +2357,7 @@ gregtech.machine.air_collector.jei_description=The Air Collector collects air fr
 
 #Tesla Coil
 gregtech.machine.tesla_coil.name=Tesla Coil
-gregtech.machine.tesla_coil.description=Damages all living entities within 7 blocks range/nConsumes 2500 EU for 1 damage point/nInternal buffer Capacity: §e256k EU
+gregtech.machine.tesla_coil.description=Damages all living entities within 7 blocks range\nConsumes 2500 EU for 1 damage point\nInternal buffer Capacity: §e256k EU
 
 #Fisher
 gregtech.machine.fisher.lv.name=Basic Fisher
@@ -2410,7 +2410,7 @@ gregtech.gui.config_slot.set_only=§7Click to §bset§7 config slot.§r
 gregtech.gui.config_slot.scroll=§7Scroll wheel to §achange§7 config amount.§r
 gregtech.gui.config_slot.remove=§7Right click to §4clear§7 config slot.§r
 gregtech.gui.config_slot.auto_pull_managed=§4Disabled:§7 Managed by Auto-Pull
-gregtech.gui.me_bus.extra_slot=Extra Slot/n§7Put extra items for recipes here, like Molds or Lenses
+gregtech.gui.me_bus.extra_slot=Extra Slot\n§7Put extra items for recipes here, like Molds or Lenses
 gregtech.gui.me_bus.auto_pull_button.enabled=Click to toggle automatic item pulling from ME
 gregtech.gui.me_bus.auto_pull_button.disabled=Click to toggle automatic item pulling from ME
 
@@ -2891,7 +2891,7 @@ gregtech.machine.large_boiler.titanium.name=Large Titanium Boiler (LTB)
 gregtech.machine.large_boiler.tungstensteel.name=Large Tungstensteel Boiler (LTB)
 
 # Multiblock Tooltips
-gregtech.machine.primitive_blast_furnace.bronze.tooltip=Structure: 3x3x4 (WxLxH) The entire structure is made out of Primitive Bricks (32 in total)./nFirst Layer is a 3x3 square./nSecond, third, and fourth layers are hollow, without the middle block./nThis block goes on the middle of any side in the second layer./nThe sides of Blast Furnaces can be shared, if the side does not have a controller./n
+gregtech.machine.primitive_blast_furnace.bronze.tooltip=Structure: 3x3x4 (WxLxH) The entire structure is made out of Primitive Bricks (32 in total).\nFirst Layer is a 3x3 square.\nSecond, third, and fourth layers are hollow, without the middle block.\nThis block goes on the middle of any side in the second layer.\nThe sides of Blast Furnaces can be shared, if the side does not have a controller.\n
 
 # Multiblock machine parts
 gregtech.machine.item_bus.import.tooltip=Item Input for Multiblocks
@@ -2974,7 +2974,7 @@ gregtech.machine.energy_hatch.output.zpm.name=Energy Output Hatch (ZPM)
 gregtech.machine.energy_hatch.output.uv.name=Energy Output Hatch (UV)
 gregtech.machine.energy_hatch.output.max.name=Energy Output Hatch (MAX)
 
-gregtech.machine.rotor_holder.tooltip=Rotor Holder for Multiblocks/nHolds Rotor in place so it will not fly away
+gregtech.machine.rotor_holder.tooltip=Rotor Holder for Multiblocks\nHolds Rotor in place so it will not fly away
 
 gregtech.machine.rotor_holder.ulv.name=Rotor Holder (ULV)
 gregtech.machine.rotor_holder.lv.name=Rotor Holder (LV)
@@ -3037,9 +3037,9 @@ gregtech.gui.fuel_amount=Fuel Amount:
 gregtech.gui.fluid_amount=Fluid Amount:
 gregtech.gui.toggle_view.disabled=Toggle View (Fluids)
 gregtech.gui.toggle_view.enabled=Toggle View (Items)
-gregtech.gui.overclock.enabled=Overclocking Enabled./nClick to Disable
-gregtech.gui.overclock.disabled=Overclocking Disabled./nClick to Enable
-gregtech.gui.overclock.description=Recipes can overclock to this tier./nX means no overclocking is performed.
+gregtech.gui.overclock.enabled=Overclocking Enabled.\nClick to Disable
+gregtech.gui.overclock.disabled=Overclocking Disabled.\nClick to Enable
+gregtech.gui.overclock.description=Recipes can overclock to this tier.\nX means no overclocking is performed.
 gregtech.gui.overclock.off=X
 gregtech.gui.sort=Sort
 gregtech.gui.fluid_auto_output.tooltip.enabled=Fluid Auto-Output Enabled
@@ -3099,7 +3099,7 @@ gregtech.multiblock.preview.only=Only %s allowed
 gregtech.multiblock.preview.only_location=Only allowed at %s
 gregtech.multiblock.preview.location.b_c=Bottom Center
 
-gregtech.multiblock.blast_furnace.max_temperature=Max Temperature: %sK
+gregtech.multiblock.blast_furnace.max_temperature=Max Temperature: §c%sK
 gregtech.multiblock.multi_furnace.heating_coil_level=Heating Coil Level: %s
 gregtech.multiblock.multi_furnace.heating_coil_discount=Heating Coil EU Boost: %sx
 gregtech.multiblock.distillation_tower.distilling_fluid=Distilling %s
