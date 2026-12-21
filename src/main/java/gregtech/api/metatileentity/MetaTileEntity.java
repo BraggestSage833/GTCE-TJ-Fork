@@ -1280,16 +1280,16 @@ public abstract class MetaTileEntity implements ICoverable {
     }
 
     /**
-     * Called from breakBlock right before meta tile entity destruction both on client and server
+     * Called from breakBlock right before meta tile entity destruction
      * at this stage tile entity inventory is already dropped on ground, but drops aren't fetched yet
      * tile entity will still get getDrops called after this, if player broke block
      */
     public void onRemoval() {
-        if (!getWorld().isRemote) {
-            return;
-        }
+    }
 
-        MachineSoundManager.stop(getPos());
+    public void invalidate() {
+        if (this.getWorld() != null && this.getWorld().isRemote)
+            MachineSoundManager.stop(getPos());
     }
 
     public EnumFacing getFrontFacing() {
