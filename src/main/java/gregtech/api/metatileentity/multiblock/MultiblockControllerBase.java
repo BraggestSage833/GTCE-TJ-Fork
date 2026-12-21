@@ -306,6 +306,9 @@ public abstract class MultiblockControllerBase extends MetaTileEntity {
         this.setInventoryNotified(true);
     }
 
+    /**
+     * Not to be confused with {@link #invalidate()}
+     */
     public void invalidateStructure() {
         this.multiblockParts.forEach(part -> part.removeFromMultiBlock(this));
         this.multiblockAbilities.clear();
