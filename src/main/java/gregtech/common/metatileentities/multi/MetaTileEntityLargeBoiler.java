@@ -27,6 +27,7 @@ import gregtech.api.render.ICubeRenderer;
 import gregtech.api.render.OrientedOverlayRenderer;
 import gregtech.api.render.SimpleCubeRenderer;
 import gregtech.api.render.Textures;
+import gregtech.api.util.ActiveBlockStateHelper;
 import gregtech.api.util.GTUtility;
 import gregtech.common.blocks.BlockBoilerCasing.BoilerCasingType;
 import gregtech.common.blocks.BlockFireboxCasing;
@@ -183,20 +184,24 @@ public class MetaTileEntityLargeBoiler extends MultiblockWithDisplayBase impleme
 
     @Override
     public void invalidateStructure() {
+        replaceFireboxesAsActive(false);
         this.setActive(false);
         super.invalidateStructure();
         this.fluidImportInventory = new FluidTankList(true);
         this.itemImportInventory = new ItemHandlerList(Collections.emptyList());
         this.steamOutputTank = new FluidTankList(true);
-        this.currentTemperature = 0; //reset temperature
+        this.currentTemperature = 0;
         this.fuelBurnTicksLeft = 0;
         this.hasNoWater = false;
         this.throttlePercentage = 100;
+        this.activeStates.clear();
     }
 
     @Override
     public void onRemoval() {
+        replaceFireboxesAsActive(false);
         this.setActive(false);
+        this.activeStates.clear();
         super.onRemoval();
     }
 
@@ -376,14 +381,21 @@ public class MetaTileEntityLargeBoiler extends MultiblockWithDisplayBase impleme
     }
 
     private void setActive(boolean active) {
+        if (this.isActive == active) {
+            return;
+        }
+
         this.isActive = active;
-        if (!this.getWorld().isRemote) {
-            this.writeCustomData(100, buf -> {
-                buf.writeBoolean(this.isActive);
-                this.writeActiveBlockPacket(buf);
-            });
+
+        if (getWorld() != null && !getWorld().isRemote) {
+            replaceFireboxesAsActive(active);
+            this.writeCustomData(100, buf -> buf.writeBoolean(this.isActive));
             this.markDirty();
         }
+    }
+
+    private void replaceFireboxesAsActive(boolean active) {
+        ActiveBlockStateHelper.setActive(getWorld(), activeStates, BlockFireboxCasing.ACTIVE, active, boilerType.fireboxState);
     }
 
     private double getThrottleMultiplier() {
@@ -403,43 +415,25 @@ public class MetaTileEntityLargeBoiler extends MultiblockWithDisplayBase impleme
     public void writeInitialSyncData(PacketBuffer buf) {
         super.writeInitialSyncData(buf);
         buf.writeBoolean(this.isActive);
-        this.writeActiveBlockPacket(buf);
     }
 
     @Override
     public void receiveInitialSyncData(PacketBuffer buf) {
         super.receiveInitialSyncData(buf);
         this.isActive = buf.readBoolean();
-        this.readActiveBlockPacket(buf, this.isActive);
+        scheduleRenderUpdate();
     }
 
     @Override
     public void receiveCustomData(int dataId, PacketBuffer buf) {
         super.receiveCustomData(dataId, buf);
+
         if (dataId == 100) {
             this.isActive = buf.readBoolean();
-            this.readActiveBlockPacket(buf, this.isActive);
+            scheduleRenderUpdate();
         }
     }
 
-    private void writeActiveBlockPacket(PacketBuffer buffer) {
-        buffer.writeInt(this.activeStates.size());
-        for (BlockPos pos : this.activeStates) {
-            buffer.writeBlockPos(pos);
-        }
-    }
-
-    private void readActiveBlockPacket(PacketBuffer buffer, boolean isActive) {
-        int size = buffer.readInt();
-        for (int i = 0; i < size; i++) {
-            BlockPos pos = buffer.readBlockPos();
-            IBlockState state = this.getWorld().getBlockState(pos);
-            if (state.getBlock() instanceof BlockFireboxCasing) {
-                state = state.withProperty(BlockFireboxCasing.ACTIVE, isActive);
-                this.getWorld().setBlockState(pos, state, 8);
-            }
-        }
-    }
 
     @Override
     protected BlockPattern createStructurePattern() {
