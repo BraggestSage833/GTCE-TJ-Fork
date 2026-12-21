@@ -360,6 +360,8 @@ public class MetaTileEntityHolder extends TickableTileEntityBase implements IUIH
     @Override
     public void invalidate() {
         super.invalidate();
+        if (this.metaTileEntity != null)
+            this.metaTileEntity.invalidate();
         if (GTValues.isModLoaded(GTValues.MODID_AE2)) {
             invalidateAE();
         }
