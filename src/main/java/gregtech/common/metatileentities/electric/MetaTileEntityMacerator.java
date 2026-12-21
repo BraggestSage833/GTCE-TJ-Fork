@@ -15,6 +15,7 @@ import net.minecraftforge.items.IItemHandlerModifiable;
 import net.minecraftforge.items.ItemStackHandler;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class MetaTileEntityMacerator extends SimpleMachineMetaTileEntity {
 
@@ -50,7 +51,7 @@ public class MetaTileEntityMacerator extends SimpleMachineMetaTileEntity {
 
     @Override
     protected IItemHandlerModifiable createExportItemHandler() {
-        return new ItemStackHandler(outputAmount);
+        return new NotifiableItemHandlerList(this, Arrays.asList(new ItemStackHandler(outputAmount)));
     }
 
     @Override
