@@ -58,7 +58,7 @@ public class Recipe {
     /**
      * if > 0 means EU/t consumed, if < 0 - produced
      */
-    private final int EUt;
+    private final long EUt;
 
     /**
      * If this Recipe is hidden from JEI
@@ -69,7 +69,7 @@ public class Recipe {
 
     public Recipe(List<CountableIngredient> inputs, List<ItemStack> outputs, List<ChanceEntry> chancedOutputs,
                   List<FluidStack> fluidInputs, List<FluidStack> fluidOutputs,
-                  int duration, int EUt, boolean hidden) {
+                  int duration, long EUt, boolean hidden) {
         this.recipePropertyStorage = new RecipePropertyStorage();
         this.inputs = NonNullList.create();
         this.inputs.addAll(inputs);
@@ -96,14 +96,14 @@ public class Recipe {
 
     /**
      * @deprecated use {@link #Recipe(List inputs, List outputs, List chancedOutputs, List fluidInputs,
-     * List fluidOutputs, int duration, int EUt, boolean hidden)} instead
+     * List fluidOutputs, int duration, long EUt, boolean hidden)} instead
      * Recipe properties are added by {@link RecipePropertyStorage#store(Map recipeProperties)}
      * on {@link #getRecipePropertyStorage()}
      */
     @Deprecated
     public Recipe(List<CountableIngredient> inputs, List<ItemStack> outputs, List<ChanceEntry> chancedOutputs,
                   List<FluidStack> fluidInputs, List<FluidStack> fluidOutputs,
-                  Map<String, Object> recipeProperties, int duration, int EUt, boolean hidden) {
+                  Map<String, Object> recipeProperties, int duration, long EUt, boolean hidden) {
         this(inputs, outputs, chancedOutputs, fluidInputs, fluidOutputs, duration, EUt, hidden);
         recipePropertyStorage.storeOldFormat(recipeProperties);
     }
@@ -346,7 +346,7 @@ public class Recipe {
         return duration;
     }
 
-    public int getEUt() {
+    public long getEUt() {
         return EUt;
     }
 

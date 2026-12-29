@@ -428,6 +428,14 @@ public class GTUtility {
         return (byte) Math.min(V.length -1, tier);
     }
 
+    public static byte getOCTierByVoltage(long voltage) {
+        long eut = 8;
+        for (byte i = 0; eut > 0; i++) {
+            if ((eut *= 4) > voltage)
+                return i;
+        }
+        return 0;
+    }
 
     public static byte getGATierByVoltage(long voltage) {
         byte tier = 0;

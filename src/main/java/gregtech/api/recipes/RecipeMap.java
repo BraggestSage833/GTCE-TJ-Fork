@@ -387,7 +387,7 @@ public class RecipeMap<R extends RecipeBuilder<R>> {
                 if (leftOverIngredients > 0) {
                     continue;
                 }
-                int v = recipe.getEUt();
+                long v = recipe.getEUt();
                 if (voltage < v) {
                     continue;
                 }
@@ -409,7 +409,7 @@ public class RecipeMap<R extends RecipeBuilder<R>> {
                 if (leftOverIngredients > 0) {
                     continue;
                 }
-                int v = recipe.getEUt();
+                long v = recipe.getEUt();
                 if (voltage < v) {
                     continue;
                 }
@@ -476,7 +476,7 @@ public class RecipeMap<R extends RecipeBuilder<R>> {
                 if (leftOverIngredients > 0) {
                     continue;
                 }
-                int v = recipe.getEUt();
+                long v = recipe.getEUt();
                 if (voltage < v) {
                     continue;
                 }
@@ -500,7 +500,7 @@ public class RecipeMap<R extends RecipeBuilder<R>> {
                 if (leftOverIngredients > 0) {
                     continue;
                 }
-                int v = recipe.getEUt();
+                long v = recipe.getEUt();
                 if (voltage < v) {
                     continue;
                 }

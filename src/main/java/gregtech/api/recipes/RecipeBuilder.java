@@ -36,7 +36,8 @@ public abstract class RecipeBuilder<R extends RecipeBuilder<R>> {
     protected List<FluidStack> fluidInputs;
     protected List<FluidStack> fluidOutputs;
 
-    protected int duration, EUt;
+    protected int duration;
+    protected long EUt;
     protected boolean hidden = false;
 
     protected EnumValidationResult recipeStatus = EnumValidationResult.VALID;
@@ -275,7 +276,7 @@ public abstract class RecipeBuilder<R extends RecipeBuilder<R>> {
         return (R) this;
     }
 
-    public R EUt(int EUt) {
+    public R EUt(long EUt) {
         this.EUt = EUt;
         return (R) this;
     }

@@ -164,10 +164,10 @@ public class RecipeLogicSteam extends AbstractRecipeLogic {
     }
 
     @Override
-    protected int[] calculateOverclock(int EUt, long voltage, int duration) {
+    protected long[] calculateOverclock(long EUt, long voltage, int duration) {
         if (!isHighPressure) {
             //disallow overclocking for low pressure bronze machines
-            return new int[]{EUt, duration};
+            return new long[]{EUt, duration};
         }
         return super.calculateOverclock(EUt, voltage, duration);
     }
@@ -183,10 +183,10 @@ public class RecipeLogicSteam extends AbstractRecipeLogic {
     }
 
     @Override
-    protected boolean drawEnergy(int recipeEUt) {
-        int resultDraw = (int) Math.ceil(recipeEUt / conversionRate);
+    protected boolean drawEnergy(long recipeEUt) {
+        long resultDraw = (long) Math.ceil(recipeEUt / conversionRate);
         return resultDraw >= 0 && steamFluidTank.getFluidAmount() >= resultDraw &&
-            steamFluidTank.drain(resultDraw, true) != null;
+            steamFluidTank.drain((int) resultDraw, true) != null;
     }
 
     @Override

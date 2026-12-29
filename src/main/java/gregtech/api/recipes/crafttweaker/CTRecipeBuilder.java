@@ -34,7 +34,7 @@ public class CTRecipeBuilder {
     }
 
     @ZenMethod
-    public CTRecipeBuilder EUt(int EUt) {
+    public CTRecipeBuilder EUt(long EUt) {
         this.backingBuilder.EUt(EUt);
         return this;
     }
