@@ -17,9 +17,9 @@ public class AssemblyLineRecipe {
     private final ItemStack output;
 
     private final int duration;
-    private final int EUt;
+    private final long EUt;
 
-    public AssemblyLineRecipe(ItemStack researchItem, int researchTime, List<ItemStack> inputs, List<FluidStack> fluidInputs, ItemStack output, int duration, int EUt) {
+    public AssemblyLineRecipe(ItemStack researchItem, int researchTime, List<ItemStack> inputs, List<FluidStack> fluidInputs, ItemStack output, int duration, long EUt) {
         this.researchItem = researchItem.copy();
         this.researchTime = researchTime;
         this.inputs = ImmutableList.copyOf(GTUtility.copyStackList(inputs));
@@ -53,7 +53,7 @@ public class AssemblyLineRecipe {
         return duration;
     }
 
-    public int getEUt() {
+    public long getEUt() {
         return EUt;
     }
 }

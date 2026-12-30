@@ -44,12 +44,21 @@ public class CoverSolarPanel extends CoverBehavior implements ITickable {
     @Override
     public void update() {
         World world = coverHolder.getWorld();
+
+    long voltage = coverHolder.getCapability(GregtechCapabilities.CAPABILITY_ENERGY_CONTAINER, null).getInputVoltage();
+    long amps = coverHolder.getCapability(GregtechCapabilities.CAPABILITY_ENERGY_CONTAINER, null).getInputAmperage();
         BlockPos blockPos = coverHolder.getPos().up();
         if (canSeeSunClearly(world, blockPos) || world.provider.getDimension() == -1) {
             IEnergyContainer energyContainer = coverHolder.getCapability(GregtechCapabilities.CAPABILITY_ENERGY_CONTAINER, null);
             if(energyContainer != null) {
-                energyContainer.acceptEnergyFromNetwork(null, EUt, 1);
-            }
+
+                if (this.EUt == Integer.MAX_VALUE){
+                    energyContainer.acceptEnergyFromNetwork(null, voltage, amps);
+                }
+                else {
+                    energyContainer.acceptEnergyFromNetwork(null, EUt, 1);
+                }
+                }
         }
     }
 

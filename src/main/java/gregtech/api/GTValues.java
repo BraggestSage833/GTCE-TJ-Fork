@@ -8,7 +8,6 @@ import java.text.DecimalFormat;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
-import static net.minecraft.item.EnumDyeColor.RED;
 import static net.minecraft.util.text.TextFormatting.*;
 
 /**
@@ -66,13 +65,13 @@ public class GTValues {
     public static final int MAX = 9;
     public static final int MAX_TRUE = 30;
 
-
+    public static final String MAX_PLUS_light = RED.toString() + BOLD + "M" + YELLOW + BOLD + "A" + GREEN + BOLD + "X" + AQUA + BOLD + "+" + LIGHT_PURPLE + BOLD;
     public static final String MAX_PLUS = RED.toString() + BOLD + "M" + YELLOW + BOLD + "A" + GREEN + BOLD + "X" +
             AQUA + BOLD + "+" + LIGHT_PURPLE + BOLD;
 
     public static final String[] VN = new String[] {"ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "MAX"};
 
-    public static final String[] VN2 = new String[] {"ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "UHV", "UEV", "UIV", "UMV", "UXV", "MAX","MAX+",
+    public static final String[] VN2 = new String[] {"ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "UHV", "UEV", "UIV", "UMV", "UXV", "MAX" , MAX_PLUS_light,
             MAX_PLUS + "1", MAX_PLUS + "2", MAX_PLUS + "3", MAX_PLUS + "4",
             MAX_PLUS + "5", MAX_PLUS + "6", MAX_PLUS + "7", MAX_PLUS + "8",
             MAX_PLUS + "9", MAX_PLUS + "10", MAX_PLUS + "11", MAX_PLUS + "12",

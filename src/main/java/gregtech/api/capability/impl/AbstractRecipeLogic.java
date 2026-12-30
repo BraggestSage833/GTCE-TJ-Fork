@@ -30,6 +30,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import java.util.function.LongSupplier;
+import java.math.BigInteger;
 
 import static gregtech.api.capability.GregtechDataCodes.HAS_PROBLEMS;
 
@@ -313,46 +314,68 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable 
 
     protected boolean setupAndConsumeRecipeInputs(Recipe recipe) {
         this.lastRecipe = recipe;
-        long[] resultOverclock = calculateOverclock(recipe.getEUt(), recipe.getDuration());
-        long totalEUt = (long) resultOverclock[0] * resultOverclock[1];
-        if (!(totalEUt >= 0 ? getEnergyStored() >= (totalEUt > getEnergyCapacity() / 2 ? resultOverclock[0] : totalEUt) :
-                (getEnergyStored() - resultOverclock[0] <= getEnergyCapacity())))
+
+        long[] resultOverclock = calculateOverclock(recipe.getEUt(), this.overclockPolicy.getAsLong(), recipe.getDuration());
+
+        long overclockEUt = resultOverclock[0];
+        long overclockDuration = resultOverclock[1];
+
+        BigInteger totalEU = BigInteger.valueOf(overclockEUt).multiply(BigInteger.valueOf(overclockDuration));
+
+        BigInteger storedEnergy = BigInteger.valueOf(getEnergyStored());
+        BigInteger capacity = BigInteger.valueOf(getEnergyCapacity());
+
+        boolean hasEnoughEnergy;
+
+        if (totalEU.signum() >= 0) {
+            BigInteger requiredEnergy;
+
+            if (totalEU.compareTo(capacity.divide(BigInteger.valueOf(2L))) > 0) {
+                requiredEnergy = BigInteger.valueOf(overclockEUt);
+            } else {
+                requiredEnergy = totalEU;
+            }
+
+            hasEnoughEnergy = storedEnergy.compareTo(requiredEnergy) >= 0;
+        } else {
+            BigInteger energyAfterGeneration = storedEnergy.subtract(BigInteger.valueOf(overclockEUt));
+            hasEnoughEnergy = energyAfterGeneration.compareTo(capacity) <= 0;
+        }
+
+        if (!hasEnoughEnergy) {
             return false;
+        }
+
         IItemHandlerModifiable importInventory = getInputInventory();
         IItemHandlerModifiable exportInventory = getOutputInventory();
         IMultipleTankHandler importFluids = getInputTank();
         IMultipleTankHandler exportFluids = getOutputTank();
-        boolean canFit = (!this.checkOutputsFitBeforeStarting || (MetaTileEntity.addItemsToItemHandler(exportInventory, true, recipe.getAllItemOutputs(exportInventory.getSlots())) &&
-                MetaTileEntity.addFluidsToFluidHandler(exportFluids, true, recipe.getFluidOutputs()))) &&
-                recipe.matchesFound(true, importInventory, importFluids);
-        if (!canFit)
-            this.lastRecipe = null; // prevent back stuffing lag
+
+        boolean canFit = (!this.checkOutputsFitBeforeStarting || (MetaTileEntity.addItemsToItemHandler(exportInventory, true, recipe.getAllItemOutputs(exportInventory.getSlots())) && MetaTileEntity.addFluidsToFluidHandler(exportFluids, true, recipe.getFluidOutputs()))) && recipe.matchesFound(true, importInventory, importFluids);
+        if (!canFit) {
+            this.lastRecipe = null;
+        }
         return canFit;
     }
 
-    protected long[] calculateOverclock(long EUt, int duration) {
-        return calculateOverclock(EUt, this.overclockPolicy.getAsLong(), duration);
-    }
-
     protected long[] calculateOverclock(long EUt, long voltage, int duration) {
-
-        if (!allowOverclocking) {
-            return new long[]{EUt, duration};
+        if (!allowOverclocking || voltage <= 0 || duration <= 0 || EUt == Long.MIN_VALUE) {
+            return new long[]{EUt, Math.max(1, duration)};
         }
         boolean negativeEU = EUt < 0;
-        int tier = getOverclockingTier(voltage);
-        if (V[tier] <= EUt || tier == 0)
-            return new long[]{EUt, duration};
-        if (negativeEU)
-            EUt = -EUt;
-        long resultEUt = EUt;
+        long resultEUt = Math.abs(EUt);
         double resultDuration = duration;
-        //do not overclock further if duration is already too small
-        while (resultDuration >= 1 && resultEUt <= V[tier - 1]) {
-            resultEUt *= 4;
+
+        if (resultEUt > voltage) {
+            return new long[]{EUt, duration};
+        }
+        // Overclock until the next OC would exceed voltage or duration reaches 1 tick.
+        while (resultDuration > 1.0 && resultEUt <= voltage / 4L) {
+            resultEUt *= 4L;
             resultDuration /= 2.8;
         }
-        return new long[]{negativeEU ? -resultEUt : resultEUt, (int) Math.ceil(resultDuration)};
+        int finalDuration = Math.max(1, (int) Math.ceil(resultDuration));
+        return new long[]{negativeEU ? -resultEUt : resultEUt, finalDuration};
     }
 
     protected int getOverclockingTier(long voltage) {
@@ -364,21 +387,29 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable 
     }
 
     protected long getVoltageByTier(final int tier) {
+        if (tier < 0) {
+            return V[0];
+        }
+        if (tier >= V.length) {
+            return V[V.length - 1];
+        }
         return V[tier];
     }
 
     public String[] getAvailableOverclockingTiers() {
-        final int maxTier = getOverclockingTier(getMaxVoltage());
-        final String[] result = new String[maxTier + 2];
+        int maxTier = Math.max(0, getOverclockingTier(getMaxVoltage()));
+        int availableTiers = Math.min(maxTier + 1, Math.min(V.length, VN.length));
+        String[] result = new String[availableTiers + 1];
         result[0] = "gregtech.gui.overclock.off";
-        for (int i = 0; i < maxTier + 1; ++i) {
+        for (int i = 0; i < availableTiers; i++) {
             result[i + 1] = VN[i];
         }
+
         return result;
     }
 
     protected void setupRecipe(Recipe recipe) {
-        long[] resultOverclock = calculateOverclock(recipe.getEUt(), recipe.getDuration());
+        long[] resultOverclock = calculateOverclock(recipe.getEUt(), this.overclockPolicy.getAsLong(), recipe.getDuration());
         this.progressTime = 1;
         setMaxProgress((int) resultOverclock[1]);
         this.recipeEUt = resultOverclock[0];
@@ -580,11 +611,13 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable 
     }
 
     public void setOverclockTier(final int tier) {
-        if (tier == 0) {
+        if (tier <= 0) {
             setOverclockVoltage(0);
             return;
         }
-        setOverclockVoltage(getVoltageByTier(tier - 1));
+        int maxTier = Math.min(V.length, VN.length);
+        int clampedTier = Math.min(tier, maxTier);
+        setOverclockVoltage(getVoltageByTier(clampedTier - 1));
     }
 
     @Override
@@ -661,11 +694,14 @@ public abstract class AbstractRecipeLogic extends MTETrait implements IWorkable 
         if (compound.hasKey(ALLOW_OVERCLOCKING)) {
             this.allowOverclocking = compound.getBoolean(ALLOW_OVERCLOCKING);
         }
-        if (compound.hasKey(OVERCLOCK_VOLTAGE)) {
-            this.overclockVoltage = compound.getLong(OVERCLOCK_VOLTAGE);
+        if (compound.hasKey("RecipeEUt", Constants.NBT.TAG_INT)) {
+            // Legacy worlds using int EUt
+            this.recipeEUt = compound.getInteger("RecipeEUt");
+        } else if (compound.hasKey("RecipeEUt", Constants.NBT.TAG_LONG)) {
+            // New worlds using long EUt
+            this.recipeEUt = compound.getLong("RecipeEUt");
         } else {
-            // Calculate overclock voltage based on old allow flag
-            this.overclockVoltage = this.allowOverclocking ? getMaxVoltage() : 0;
+            this.recipeEUt = 0L;
         }
         this.isActive = false;
         if (progressTime > 0) {

@@ -23,7 +23,7 @@ public class AssemblyLineRecipeBuilder {
     private ItemStack output;
 
     private int duration;
-    private int EUt;
+    private long EUt;
 
     private AssemblyLineRecipeBuilder() {
     }
@@ -62,7 +62,7 @@ public class AssemblyLineRecipeBuilder {
         return this;
     }
 
-    public AssemblyLineRecipeBuilder EUt(int EUt) {
+    public AssemblyLineRecipeBuilder EUt(long EUt) {
         this.EUt = EUt;
         return this;
     }

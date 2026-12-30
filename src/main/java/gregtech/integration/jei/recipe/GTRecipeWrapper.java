@@ -1,5 +1,6 @@
 package gregtech.integration.jei.recipe;
 
+import gregtech.api.GTValues;
 import gregtech.api.recipes.CountableIngredient;
 import gregtech.api.recipes.Recipe;
 import gregtech.api.recipes.Recipe.ChanceEntry;
@@ -21,8 +22,10 @@ import mezz.jei.api.recipe.IRecipeWrapper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fluids.FluidStack;
 import org.apache.commons.lang3.ArrayUtils;
+import java.math.BigInteger;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -137,12 +140,36 @@ public class GTRecipeWrapper implements IRecipeWrapper {
     @Override
     @SuppressWarnings("java:S1121")
     public void drawInfo(Minecraft minecraft, int recipeWidth, int recipeHeight, int mouseX, int mouseY) {
-        int yPosition = recipeHeight - getPropertyListHeight();
-        minecraft.fontRenderer.drawString(I18n.format("gregtech.recipe.total", Math.abs((long) recipe.getEUt()) * recipe.getDuration()), 0, yPosition, 0x111111);
-        minecraft.fontRenderer.drawString(I18n.format(recipe.getEUt() >= 0 ? "gregtech.recipe.eu" : "gregtech.recipe.eu_inverted", Math.abs(recipe.getEUt()), JEIHelpers.getMinTierForVoltage(recipe.getEUt())), 0, yPosition += LINE_HEIGHT, 0x111111);
-        minecraft.fontRenderer.drawString(I18n.format("gregtech.recipe.duration", recipe.getDuration() / 20f), 0, yPosition += LINE_HEIGHT, 0x111111);
+        long recipeEUt = recipe.getEUt();
+
+        BigInteger absoluteEUt = BigInteger.valueOf(recipeEUt).abs();
+        BigInteger totalEU = absoluteEUt.multiply(BigInteger.valueOf(recipe.getDuration()));
+
+        String tier = JEIHelpers.getMinTierForVoltage(recipeEUt);
+        String totalText = I18n.format("gregtech.recipe.total", totalEU);
+        String usageText = I18n.format(recipeEUt >= 0 ? "gregtech.recipe.eu" : "gregtech.recipe.eu_inverted", absoluteEUt, tier);
+        String durationText = I18n.format("gregtech.recipe.duration", recipe.getDuration() / 20f);
+
+        boolean isMaxPlus = tier.contains(GTValues.MAX_PLUS);
+        int additionalLines = isMaxPlus ? 1 : 0;
+        int yPosition = recipeHeight - getPropertyListHeight() - additionalLines * LINE_HEIGHT;
+
+        minecraft.fontRenderer.drawString(totalText, 0, yPosition, 0x111111);
+
+        if (isMaxPlus) {
+            String usageWithoutTier = I18n.format(recipeEUt >= 0 ? "gregtech.recipe.eu" : "gregtech.recipe.eu_inverted", absoluteEUt, "");
+            usageWithoutTier = usageWithoutTier.replace("()", "").trim();
+
+            minecraft.fontRenderer.drawString(usageWithoutTier, 0, yPosition += LINE_HEIGHT, 0x111111);
+            minecraft.fontRenderer.drawString(TextFormatting.DARK_PURPLE + "(" + tier + TextFormatting.DARK_PURPLE + ")", 0, yPosition += LINE_HEIGHT, 0x111111);
+        } else {
+            minecraft.fontRenderer.drawString(usageText, 0, yPosition += LINE_HEIGHT, 0x111111);
+        }
+
+        minecraft.fontRenderer.drawString(durationText, 0, yPosition += LINE_HEIGHT, 0x111111);
+
         for (Map.Entry<RecipeProperty<?>, Object> propertyEntry : recipe.getRecipePropertyStorage().getRecipeProperties()) {
-            if(!propertyEntry.getKey().isHidden()) {
+            if (!propertyEntry.getKey().isHidden()) {
                 propertyEntry.getKey().drawInfo(minecraft, 0, yPosition += LINE_HEIGHT, 0x111111, propertyEntry.getValue());
             }
         }
